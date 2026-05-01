@@ -1,32 +1,86 @@
-<x-mylayouts.layout-default title="E-Commerce" :hideBanner="true">
+<x-mylayouts.layout-default title="Culture Cart" :hideBanner="true">
 
+    <style>
+    /* Remove yellow template block */
+    #home-section,
+    #home-section .hero,
+    #home-section .home-slider,
+    #home-section .slider-item,
+    #home-section .slider-text,
+    #home-section .one-forth,
+    #home-section .text,
+    #home-section .horizontal,
+    #home-section .overlay {
+        background: transparent !important;
+    }
 
+    /* This removes the hidden yellow pseudo block */
+    #home-section .one-forth::before,
+    #home-section .one-forth::after,
+    #home-section .text::before,
+    #home-section .text::after,
+    #home-section .horizontal::before,
+    #home-section .horizontal::after {
+        background: transparent !important;
+        opacity: 0 !important;
+        display: none !important;
+        content: none !important;
+    }
+
+    /* Keep the image visible */
+    #home-section .one-third {
+        background-size: cover !important;
+        background-position: center center !important;
+        opacity: 1 !important;
+    }
+
+    /* Remove overlay wash */
+    #home-section .overlay {
+        opacity: 0 !important;
+    }
+</style>
 
     <section id="home-section" class="hero">
         <div class="home-slider js-fullheight owl-carousel">
+
             <div class="slider-item js-fullheight">
                 <div class="overlay"></div>
                 <div class="container-fluid p-0">
-                    <div class="row d-md-flex no-gutters slider-text js-fullheight align-items-center justify-content-end"
-                        data-scrollax-parent="true">
+                    <div class="row d-md-flex no-gutters slider-text js-fullheight align-items-center justify-content-end">
                         <div class="one-third order-md-last img js-fullheight"
-                            style="background-image:url('images/bg_1.jpg');">
+                            style="background-image:url('{{ asset('template_default/images/bg_1.png') }}');">
                         </div>
-                        <div class="one-forth d-flex js-fullheight align-items-center ftco-animate"
-                            data-scrollax=" properties: { translateY: '70%' }">
-                            <div class="text">
-                                <span class="subheading">Winkel eCommerce Shop</span>
-                                <div class="horizontal">
-                                    <h3 class="vr" style="background-image: url('images/divider.jpg');">Stablished Since
-                                        2000</h3>
-                                    <h1 class="mb-4 mt-3">Catch Your Own <br><span>Stylish &amp; Look</span></h1>
-                                    <p>A small river named Duden flows by their place and supplies it with the necessary
-                                        regelialia. It is a paradisematic country.</p>
 
-                                    <p><a href="#" class="btn btn-primary px-5 py-3 mt-3">Discover Now</a></p>
+                        <div class="one-forth d-flex js-fullheight align-items-center ftco-animate">
+                            <div class="text">
+                                <span class="subheading">Culture Cart</span>
+
+                                <div class="horizontal">
+                                    <h3 class="vr">Global Culture Store</h3>
+
+                                    <h1 class="mb-4 mt-3">
+                                        Discover Global <br>
+                                        <span>Culture Through Shopping</span>
+                                    </h1>
+
+                                    <p>
+                                        Explore cultural products from Japan, Korea, Trinidad and Tobago, and more.
+                                        Learn the story behind every product while earning points and badges.
+                                    </p>
+
+                                    <p>
+                                        <a href="{{ route('store.index') }}" class="btn btn-primary px-5 py-3 mt-3">
+                                            Shop Now
+                                        </a>
+
+                                        <a href="{{ route('countries.index') }}" class="btn btn-dark px-5 py-3 mt-3">
+                                            Explore Countries
+                                        </a>
+                                    </p>
                                 </div>
                             </div>
                         </div>
+
                     </div>
                 </div>
             </div>
@@ -34,567 +88,236 @@
             <div class="slider-item js-fullheight">
                 <div class="overlay"></div>
                 <div class="container-fluid p-0">
-                    <div class="row d-flex no-gutters slider-text js-fullheight align-items-center justify-content-end"
-                        data-scrollax-parent="true">
+                    <div class="row d-flex no-gutters slider-text js-fullheight align-items-center justify-content-end">
                         <div class="one-third order-md-last img js-fullheight"
-                            style="background-image:url('images/bg_2.jpg');">
+                            style="background-image:url('{{ asset('template_default/images/bg_2.jpg') }}');">
                         </div>
-                        <div class="one-forth d-flex js-fullheight align-items-center ftco-animate"
-                            data-scrollax=" properties: { translateY: '70%' }">
-                            <div class="text">
-                                <span class="subheading">Winkel eCommerce Shop</span>
-                                <div class="horizontal">
-                                    <h3 class="vr" style="background-image: url(images/divider.jpg);">Best eCommerce
-                                        Online Shop</h3>
-                                    <h1 class="mb-4 mt-3">A Thouroughly <span>Modern</span> Woman</h1>
-                                    <p>A small river named Duden flows by their place and supplies it with the necessary
-                                        regelialia. It is a paradisematic country.</p>
 
-                                    <p><a href="#" class="btn btn-primary px-5 py-3 mt-3">Shop Now</a></p>
+                        <div class="one-forth d-flex js-fullheight align-items-center ftco-animate">
+                            <div class="text">
+                                <span class="subheading">Cultural Shopping Experience</span>
+
+                                <div class="horizontal">
+                                    <h3 class="vr">Earn Rewards</h3>
+
+                                    <h1 class="mb-4 mt-3">
+                                        Shop, Learn <br>
+                                        <span>& Earn Points</span>
+                                    </h1>
+
+                                    <p>
+                                        Add products to your cart, collect points, unlock badges, and use the chatbot
+                                        assistant to learn more about cultural items.
+                                    </p>
+
+                                    <p>
+                                        <a href="{{ route('dashboard') }}" class="btn btn-primary px-5 py-3 mt-3">
+                                            View Dashboard
+                                        </a>
+
+                                        <a href="{{ route('cart.index') }}" class="btn btn-dark px-5 py-3 mt-3">
+                                            View Cart
+                                        </a>
+                                    </p>
                                 </div>
                             </div>
                         </div>
+
                     </div>
                 </div>
             </div>
+
         </div>
     </section>
+
 
     <section class="ftco-section ftco-no-pb ftco-no-pt bg-light">
         <div class="container">
             <div class="row">
+
                 <div class="col-md-5 p-md-5 img img-2 d-flex justify-content-center align-items-center"
-                    style="background-image: url('images/about.jpg');">
-                    <a href="https://vimeo.com/45830194"
-                        class="icon popup-vimeo d-flex justify-content-center align-items-center">
-                        <span class="icon-play"></span>
-                    </a>
+                    style="background-image: url('{{ asset('template_default/images/about.jpg') }}');">
                 </div>
+
                 <div class="col-md-7 py-5 wrap-about pb-md-5 ftco-animate">
                     <div class="heading-section-bold mb-4 mt-md-5">
                         <div class="ml-md-0">
-                            <h2 class="mb-4">Better Way to Ship Your Products</h2>
+                            <h2 class="mb-4">A Better Way to Explore Culture</h2>
                         </div>
                     </div>
+
                     <div class="pb-md-5">
-                        <p>But nothing the copy said could convince her and so it didn’t take long until a few insidious
-                            Copy Writers ambushed her, made her drunk with Longe and Parole and dragged her into their
-                            agency, where they abused her for their.</p>
+                        <p>
+                            Culture Cart is a multicultural e-commerce platform designed to make shopping more meaningful.
+                            Instead of only buying products, users can explore cultural stories, traditions, and country-based stores.
+                        </p>
+
                         <div class="row ftco-services">
+
                             <div class="col-lg-4 text-center d-flex align-self-stretch ftco-animate">
                                 <div class="media block-6 services">
                                     <div class="icon d-flex justify-content-center align-items-center mb-4">
                                         <span class="flaticon-002-recommended"></span>
                                     </div>
                                     <div class="media-body">
-                                        <h3 class="heading">Refund Policy</h3>
-                                        <p>Even the all-powerful Pointing has no control about the blind texts it is an
-                                            almost unorthographic.</p>
+                                        <h3 class="heading">Cultural Products</h3>
+                                        <p>Browse items inspired by countries such as Japan, Korea, and Trinidad and Tobago.</p>
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-lg-4 text-center d-flex align-self-stretch ftco-animate">
-                                <div class="media block-6 services">
-                                    <div class="icon d-flex justify-content-center align-items-center mb-4">
-                                        <span class="flaticon-001-box"></span>
-                                    </div>
-                                    <div class="media-body">
-                                        <h3 class="heading">Premium Packaging</h3>
-                                        <p>Even the all-powerful Pointing has no control about the blind texts it is an
-                                            almost unorthographic.</p>
-                                    </div>
-                                </div>
-                            </div>
+
                             <div class="col-lg-4 text-center d-flex align-self-stretch ftco-animate">
                                 <div class="media block-6 services">
                                     <div class="icon d-flex justify-content-center align-items-center mb-4">
                                         <span class="flaticon-003-medal"></span>
                                     </div>
                                     <div class="media-body">
-                                        <h3 class="heading">Superior Quality</h3>
-                                        <p>Even the all-powerful Pointing has no control about the blind texts it is an
-                                            almost unorthographic.</p>
+                                        <h3 class="heading">Points & Badges</h3>
+                                        <p>Earn points when shopping and unlock badges through cultural exploration.</p>
                                     </div>
                                 </div>
                             </div>
+
+                            <div class="col-lg-4 text-center d-flex align-self-stretch ftco-animate">
+                                <div class="media block-6 services">
+                                    <div class="icon d-flex justify-content-center align-items-center mb-4">
+                                        <span class="flaticon-001-box"></span>
+                                    </div>
+                                    <div class="media-body">
+                                        <h3 class="heading">Smart Assistant</h3>
+                                        <p>Use the chatbot mockup to learn about countries, products, points, and badges.</p>
+                                    </div>
+                                </div>
+                            </div>
+
                         </div>
                     </div>
                 </div>
+
             </div>
         </div>
     </section>
+
 
     <section class="ftco-section bg-light">
-        <div class="container">
-            <div class="row justify-content-center mb-3 pb-3">
-                <div class="col-md-12 heading-section text-center ftco-animate">
-                    <h2 class="mb-4">Best Sellers</h2>
-                    <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia</p>
-                </div>
+    <div class="container">
+        <div class="row justify-content-center mb-4 pb-3">
+            <div class="col-md-12 heading-section text-center ftco-animate">
+                <h2 class="mb-4">Explore by Country</h2>
+                <p>Choose a cultural store and discover products linked to different traditions.</p>
             </div>
         </div>
-        <div class="container">
-            <div class="row">
-                <div class="col-sm col-md-6 col-lg ftco-animate">
-                    <div class="product">
-                        <a href="#" class="img-prod"><img class="img-fluid" src="images/product-1.jpg"
-                                alt="Colorlib Template">
-                            <span class="status">30%</span>
-                            <div class="overlay"></div>
-                        </a>
-                        <div class="text py-3 px-3">
-                            <h3><a href="#">Floral Jackquard Pullover</a></h3>
-                            <div class="d-flex">
-                                <div class="pricing">
-                                    <p class="price"><span class="mr-2 price-dc">$120.00</span><span
-                                            class="price-sale">$80.00</span></p>
-                                </div>
-                                <div class="rating">
-                                    <p class="text-right">
-                                        <a href="#"><span class="ion-ios-star-outline"></span></a>
-                                        <a href="#"><span class="ion-ios-star-outline"></span></a>
-                                        <a href="#"><span class="ion-ios-star-outline"></span></a>
-                                        <a href="#"><span class="ion-ios-star-outline"></span></a>
-                                        <a href="#"><span class="ion-ios-star-outline"></span></a>
-                                    </p>
-                                </div>
-                            </div>
-                            <p class="bottom-area d-flex px-3">
-                                <a href="#" class="add-to-cart text-center py-2 mr-1"><span>Add to cart <i
-                                            class="ion-ios-add ml-1"></i></span></a>
-                                <a href="#" class="buy-now text-center py-2">Buy now<span><i
-                                            class="ion-ios-cart ml-1"></i></span></a>
-                            </p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-sm col-md-6 col-lg ftco-animate">
-                    <div class="product">
-                        <a href="#" class="img-prod"><img class="img-fluid" src="images/product-2.jpg"
-                                alt="Colorlib Template">
-                            <div class="overlay"></div>
-                        </a>
-                        <div class="text py-3 px-3">
-                            <h3><a href="#">Floral Jackquard Pullover</a></h3>
-                            <div class="d-flex">
-                                <div class="pricing">
-                                    <p class="price"><span>$120.00</span></p>
-                                </div>
-                                <div class="rating">
-                                    <p class="text-right">
-                                        <a href="#"><span class="ion-ios-star-outline"></span></a>
-                                        <a href="#"><span class="ion-ios-star-outline"></span></a>
-                                        <a href="#"><span class="ion-ios-star-outline"></span></a>
-                                        <a href="#"><span class="ion-ios-star-outline"></span></a>
-                                        <a href="#"><span class="ion-ios-star-outline"></span></a>
-                                    </p>
-                                </div>
-                            </div>
-                            <p class="bottom-area d-flex px-3">
-                                <a href="#" class="add-to-cart text-center py-2 mr-1"><span>Add to cart <i
-                                            class="ion-ios-add ml-1"></i></span></a>
-                                <a href="#" class="buy-now text-center py-2">Buy now<span><i
-                                            class="ion-ios-cart ml-1"></i></span></a>
-                            </p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-sm col-md-6 col-lg ftco-animate">
-                    <div class="product">
-                        <a href="#" class="img-prod"><img class="img-fluid" src="images/product-3.jpg"
-                                alt="Colorlib Template">
-                            <div class="overlay"></div>
-                        </a>
-                        <div class="text py-3 px-3">
-                            <h3><a href="#">Floral Jackquard Pullover</a></h3>
-                            <div class="d-flex">
-                                <div class="pricing">
-                                    <p class="price"><span>$120.00</span></p>
-                                </div>
-                                <div class="rating">
-                                    <p class="text-right">
-                                        <a href="#"><span class="ion-ios-star-outline"></span></a>
-                                        <a href="#"><span class="ion-ios-star-outline"></span></a>
-                                        <a href="#"><span class="ion-ios-star-outline"></span></a>
-                                        <a href="#"><span class="ion-ios-star-outline"></span></a>
-                                        <a href="#"><span class="ion-ios-star-outline"></span></a>
-                                    </p>
-                                </div>
-                            </div>
-                            <p class="bottom-area d-flex px-3">
-                                <a href="#" class="add-to-cart text-center py-2 mr-1"><span>Add to cart <i
-                                            class="ion-ios-add ml-1"></i></span></a>
-                                <a href="#" class="buy-now text-center py-2">Buy now<span><i
-                                            class="ion-ios-cart ml-1"></i></span></a>
-                            </p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-sm col-md-6 col-lg ftco-animate">
-                    <div class="product">
-                        <a href="#" class="img-prod"><img class="img-fluid" src="images/product-4.jpg"
-                                alt="Colorlib Template">
-                            <div class="overlay"></div>
-                        </a>
-                        <div class="text py-3 px-3">
-                            <h3><a href="#">Floral Jackquard Pullover</a></h3>
-                            <div class="d-flex">
-                                <div class="pricing">
-                                    <p class="price"><span>$120.00</span></p>
-                                </div>
-                                <div class="rating">
-                                    <p class="text-right">
-                                        <a href="#"><span class="ion-ios-star-outline"></span></a>
-                                        <a href="#"><span class="ion-ios-star-outline"></span></a>
-                                        <a href="#"><span class="ion-ios-star-outline"></span></a>
-                                        <a href="#"><span class="ion-ios-star-outline"></span></a>
-                                        <a href="#"><span class="ion-ios-star-outline"></span></a>
-                                    </p>
-                                </div>
-                            </div>
-                            <p class="bottom-area d-flex px-3">
-                                <a href="#" class="add-to-cart text-center py-2 mr-1"><span>Add to cart <i
-                                            class="ion-ios-add ml-1"></i></span></a>
-                                <a href="#" class="buy-now text-center py-2">Buy now<span><i
-                                            class="ion-ios-cart ml-1"></i></span></a>
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <section class="ftco-section ftco-choose ftco-no-pb ftco-no-pt">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-8 d-flex align-items-stretch">
-                    <div class="img" style="background-image: url(images/about-1.jpg);"></div>
-                </div>
-                <div class="col-md-4 py-md-5 ftco-animate">
-                    <div class="text py-3 py-md-5">
-                        <h2 class="mb-4">New Women's Clothing Summer Collection 2019</h2>
-                        <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia,
-                            there live the blind texts. Separated they live in Bookmarksgrove right at the coast of the
-                            Semantics, a large language ocean.</p>
-                        <p><a href="#" class="btn btn-white px-4 py-3">Shop now</a></p>
-                    </div>
-                </div>
-            </div>
+        <div class="row">
+            @foreach($countries as $country)
+                <div class="col-md-4 mb-4 ftco-animate">
+                    <div class="card h-100 shadow-sm border-0 text-center p-4">
 
-            <div class="row">
-                <div class="col-md-5 order-md-last d-flex align-items-stretch">
-                    <div class="img img-2" style="background-image: url('images/about-2.jpg');"></div>
-                </div>
-                <div class="col-md-7 py-3 py-md-5 ftco-animate">
-                    <div class="text text-2 py-md-5">
-                        <h2 class="mb-4">New Men's Clothing Summer Collection 2019</h2>
-                        <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia,
-                            there live the blind texts. Separated they live in Bookmarksgrove right at the coast of the
-                            Semantics, a large language ocean.</p>
-                        <p><a href="#" class="btn btn-white px-4 py-3">Shop now</a></p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+                        @php
+    $flagCodes = [
+        'japan' => 'jp',
+        'korea' => 'kr',
+        'trinidad' => 'tt',
+        'france' => 'fr',
+        'italy' => 'it',
+        'india' => 'in',
+    ];
 
-    <section class="ftco-section bg-light">
-        <div class="container">
-            <div class="row justify-content-center mb-3 pb-3">
-                <div class="col-md-12 heading-section text-center ftco-animate">
-                    <h2 class="mb-4">Products</h2>
-                    <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia</p>
+    $flagCode = $flagCodes[$country->slug] ?? null;
+@endphp
+
+@if($flagCode)
+    <img
+        src="https://flagcdn.com/w160/{{ $flagCode }}.png"
+        alt="{{ $country->name }} flag"
+        style="width: 100px; height: 65px; object-fit: cover; border-radius: 8px; margin-bottom: 25px;"
+    >
+@else
+    <div style="font-size: 60px; margin-bottom: 20px;">🌍</div>
+@endif
+
+                        <h3>{{ $country->name }}</h3>
+
+                        <p>{{ $country->description }}</p>
+
+                        <a href="{{ route('store.show', $country->id) }}" class="btn btn-dark">
+                            View {{ $country->name }} Store
+                        </a>
+
+                    </div>
                 </div>
-            </div>
+            @endforeach
         </div>
-        <div class="container">
-            <div class="row">
-                <div class="col-sm col-md-6 col-lg ftco-animate">
-                    <div class="product">
-                        <a href="#" class="img-prod"><img class="img-fluid" src="images/product-5.jpg"
-                                alt="Colorlib Template">
-                            <span class="status">30%</span>
-                            <div class="overlay"></div>
-                        </a>
-                        <div class="text py-3 px-3">
-                            <h3><a href="#">Floral Jackquard Pullover</a></h3>
-                            <div class="d-flex">
-                                <div class="pricing">
-                                    <p class="price"><span class="mr-2 price-dc">$120.00</span><span
-                                            class="price-sale">$80.00</span></p>
-                                </div>
-                                <div class="rating">
-                                    <p class="text-right">
-                                        <a href="#"><span class="ion-ios-star-outline"></span></a>
-                                        <a href="#"><span class="ion-ios-star-outline"></span></a>
-                                        <a href="#"><span class="ion-ios-star-outline"></span></a>
-                                        <a href="#"><span class="ion-ios-star-outline"></span></a>
-                                        <a href="#"><span class="ion-ios-star-outline"></span></a>
-                                    </p>
-                                </div>
-                            </div>
-                            <p class="bottom-area d-flex px-3">
-                                <a href="#" class="add-to-cart text-center py-2 mr-1"><span>Add to cart <i
-                                            class="ion-ios-add ml-1"></i></span></a>
-                                <a href="#" class="buy-now text-center py-2">Buy now<span><i
-                                            class="ion-ios-cart ml-1"></i></span></a>
-                            </p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-sm col-md-6 col-lg ftco-animate">
-                    <div class="product">
-                        <a href="#" class="img-prod"><img class="img-fluid" src="images/product-6.jpg"
-                                alt="Colorlib Template">
-                            <div class="overlay"></div>
-                        </a>
-                        <div class="text py-3 px-3">
-                            <h3><a href="#">Floral Jackquard Pullover</a></h3>
-                            <div class="d-flex">
-                                <div class="pricing">
-                                    <p class="price"><span>$120.00</span></p>
-                                </div>
-                                <div class="rating">
-                                    <p class="text-right">
-                                        <a href="#"><span class="ion-ios-star-outline"></span></a>
-                                        <a href="#"><span class="ion-ios-star-outline"></span></a>
-                                        <a href="#"><span class="ion-ios-star-outline"></span></a>
-                                        <a href="#"><span class="ion-ios-star-outline"></span></a>
-                                        <a href="#"><span class="ion-ios-star-outline"></span></a>
-                                    </p>
-                                </div>
-                            </div>
-                            <p class="bottom-area d-flex px-3">
-                                <a href="#" class="add-to-cart text-center py-2 mr-1"><span>Add to cart <i
-                                            class="ion-ios-add ml-1"></i></span></a>
-                                <a href="#" class="buy-now text-center py-2">Buy now<span><i
-                                            class="ion-ios-cart ml-1"></i></span></a>
-                            </p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-sm col-md-6 col-lg ftco-animate">
-                    <div class="product">
-                        <a href="#" class="img-prod"><img class="img-fluid" src="images/product-7.jpg"
-                                alt="Colorlib Template">
-                            <div class="overlay"></div>
-                        </a>
-                        <div class="text py-3 px-3">
-                            <h3><a href="#">Floral Jackquard Pullover</a></h3>
-                            <div class="d-flex">
-                                <div class="pricing">
-                                    <p class="price"><span>$120.00</span></p>
-                                </div>
-                                <div class="rating">
-                                    <p class="text-right">
-                                        <a href="#"><span class="ion-ios-star-outline"></span></a>
-                                        <a href="#"><span class="ion-ios-star-outline"></span></a>
-                                        <a href="#"><span class="ion-ios-star-outline"></span></a>
-                                        <a href="#"><span class="ion-ios-star-outline"></span></a>
-                                        <a href="#"><span class="ion-ios-star-outline"></span></a>
-                                    </p>
-                                </div>
-                            </div>
-                            <p class="bottom-area d-flex px-3">
-                                <a href="#" class="add-to-cart text-center py-2 mr-1"><span>Add to cart <i
-                                            class="ion-ios-add ml-1"></i></span></a>
-                                <a href="#" class="buy-now text-center py-2">Buy now<span><i
-                                            class="ion-ios-cart ml-1"></i></span></a>
-                            </p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-sm col-md-6 col-lg ftco-animate">
-                    <div class="product">
-                        <a href="#" class="img-prod"><img class="img-fluid" src="images/product-8.jpg"
-                                alt="Colorlib Template">
-                            <div class="overlay"></div>
-                        </a>
-                        <div class="text py-3 px-3">
-                            <h3><a href="#">Floral Jackquard Pullover</a></h3>
-                            <div class="d-flex">
-                                <div class="pricing">
-                                    <p class="price"><span>$120.00</span></p>
-                                </div>
-                                <div class="rating">
-                                    <p class="text-right">
-                                        <a href="#"><span class="ion-ios-star-outline"></span></a>
-                                        <a href="#"><span class="ion-ios-star-outline"></span></a>
-                                        <a href="#"><span class="ion-ios-star-outline"></span></a>
-                                        <a href="#"><span class="ion-ios-star-outline"></span></a>
-                                        <a href="#"><span class="ion-ios-star-outline"></span></a>
-                                    </p>
-                                </div>
-                            </div>
-                            <p class="bottom-area d-flex px-3">
-                                <a href="#" class="add-to-cart text-center py-2 mr-1"><span>Add to cart <i
-                                            class="ion-ios-add ml-1"></i></span></a>
-                                <a href="#" class="buy-now text-center py-2">Buy now<span><i
-                                            class="ion-ios-cart ml-1"></i></span></a>
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    </div>
+</section>
+
 
     <section class="ftco-section ftco-counter img" id="section-counter"
-        style="background-image: url('images/bg_4.jpg');">
+        style="background-image: url('{{ asset('template_default/images/bg_4.jpg') }}');">
         <div class="container">
             <div class="row justify-content-center py-5">
                 <div class="col-md-10">
                     <div class="row">
+
                         <div class="col-md-3 d-flex justify-content-center counter-wrap ftco-animate">
                             <div class="block-18 text-center">
                                 <div class="text">
-                                    <strong class="number" data-number="10000">0</strong>
-                                    <span>Happy Customers</span>
+                                    <strong class="number" data-number="12">0</strong>
+                                    <span>Products</span>
                                 </div>
                             </div>
                         </div>
+
                         <div class="col-md-3 d-flex justify-content-center counter-wrap ftco-animate">
                             <div class="block-18 text-center">
                                 <div class="text">
-                                    <strong class="number" data-number="100">0</strong>
-                                    <span>Branches</span>
+                                    <strong class="number" data-number="6">0</strong>
+                                    <span>Countries</span>
                                 </div>
                             </div>
                         </div>
+
                         <div class="col-md-3 d-flex justify-content-center counter-wrap ftco-animate">
                             <div class="block-18 text-center">
                                 <div class="text">
-                                    <strong class="number" data-number="1000">0</strong>
-                                    <span>Partner</span>
+                                    <strong class="number" data-number="3">0</strong>
+                                    <span>Badges</span>
                                 </div>
                             </div>
                         </div>
+
                         <div class="col-md-3 d-flex justify-content-center counter-wrap ftco-animate">
                             <div class="block-18 text-center">
                                 <div class="text">
-                                    <strong class="number" data-number="100">0</strong>
-                                    <span>Awards</span>
+                                    <strong class="number" data-number="1">0</strong>
+                                    <span>Chatbot</span>
                                 </div>
                             </div>
                         </div>
+
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="ftco-section testimony-section">
+
+    <section class="ftco-section bg-light">
         <div class="container">
-            <div class="row justify-content-center mb-5 pb-3">
-                <div class="col-md-7 heading-section ftco-animate">
-                    <h2 class="mb-4">Our satisfied customer says</h2>
-                    <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there
-                        live the blind texts. Separated they live in</p>
-                </div>
-            </div>
-            <div class="row ftco-animate">
-                <div class="col-md-12">
-                    <div class="carousel-testimony owl-carousel">
-                        <div class="item">
-                            <div class="testimony-wrap p-4 pb-5">
-                                <div class="user-img mb-5" style="background-image: url('images/person_1.jpg')">
-                                    <span class="quote d-flex align-items-center justify-content-center">
-                                        <i class="icon-quote-left"></i>
-                                    </span>
-                                </div>
-                                <div class="text">
-                                    <p class="mb-5 pl-4 line">Far far away, behind the word mountains, far from the
-                                        countries Vokalia and Consonantia, there live the blind texts.</p>
-                                    <p class="name">Garreth Smith</p>
-                                    <span class="position">Marketing Manager</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="item">
-                            <div class="testimony-wrap p-4 pb-5">
-                                <div class="user-img mb-5" style="background-image: url('images/person_2.jpg')">
-                                    <span class="quote d-flex align-items-center justify-content-center">
-                                        <i class="icon-quote-left"></i>
-                                    </span>
-                                </div>
-                                <div class="text">
-                                    <p class="mb-5 pl-4 line">Far far away, behind the word mountains, far from the
-                                        countries Vokalia and Consonantia, there live the blind texts.</p>
-                                    <p class="name">Garreth Smith</p>
-                                    <span class="position">Interface Designer</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="item">
-                            <div class="testimony-wrap p-4 pb-5">
-                                <div class="user-img mb-5" style="background-image: url('images/person_3.jpg')">
-                                    <span class="quote d-flex align-items-center justify-content-center">
-                                        <i class="icon-quote-left"></i>
-                                    </span>
-                                </div>
-                                <div class="text">
-                                    <p class="mb-5 pl-4 line">Far far away, behind the word mountains, far from the
-                                        countries Vokalia and Consonantia, there live the blind texts.</p>
-                                    <p class="name">Garreth Smith</p>
-                                    <span class="position">UI Designer</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="item">
-                            <div class="testimony-wrap p-4 pb-5">
-                                <div class="user-img mb-5" style="background-image: url('images/person_1.jpg')">
-                                    <span class="quote d-flex align-items-center justify-content-center">
-                                        <i class="icon-quote-left"></i>
-                                    </span>
-                                </div>
-                                <div class="text">
-                                    <p class="mb-5 pl-4 line">Far far away, behind the word mountains, far from the
-                                        countries Vokalia and Consonantia, there live the blind texts.</p>
-                                    <p class="name">Garreth Smith</p>
-                                    <span class="position">Web Developer</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="item">
-                            <div class="testimony-wrap p-4 pb-5">
-                                <div class="user-img mb-5" style="background-image: url('images/person_1.jpg')">
-                                    <span class="quote d-flex align-items-center justify-content-center">
-                                        <i class="icon-quote-left"></i>
-                                    </span>
-                                </div>
-                                <div class="text">
-                                    <p class="mb-5 pl-4 line">Far far away, behind the word mountains, far from the
-                                        countries Vokalia and Consonantia, there live the blind texts.</p>
-                                    <p class="name">Garreth Smith</p>
-                                    <span class="position">System Analyst</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <hr>
+            <div class="row justify-content-center mb-4 pb-3">
+                <div class="col-md-12 heading-section text-center ftco-animate">
+                    <h2 class="mb-4">Start Exploring Culture Cart</h2>
+                    <p>
+                        Browse products, save favourites, add items to your cart, and track your progress on the dashboard.
+                    </p>
 
-    <section class="ftco-section-parallax">
-        <div class="parallax-img d-flex align-items-center">
-            <div class="container">
-                <div class="row d-flex justify-content-center py-5">
-                    <div class="col-md-7 text-center heading-section ftco-animate">
-                        <h2>Subcribe to our Newsletter</h2>
-                        <div class="row d-flex justify-content-center mt-5">
-                            <div class="col-md-8">
-                                <form action="#" class="subscribe-form">
-                                    <div class="form-group d-flex">
-                                        <input type="text" class="form-control" placeholder="Enter email address">
-                                        <input type="submit" value="Subscribe" class="submit px-3">
-                                    </div>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
+                    <a href="{{ route('store.index') }}" class="btn btn-primary px-5 py-3 mt-3">
+                        Visit Store
+                    </a>
+
+                    <a href="{{ route('wishlist.index') }}" class="btn btn-dark px-5 py-3 mt-3">
+                        View Wishlist
+                    </a>
                 </div>
             </div>
         </div>

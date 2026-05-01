@@ -4,35 +4,23 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class() extends Migration {
-    /**
-     * Run the migrations.
-     *
-     * @return void
-     */
+return new class extends Migration
+{
     public function up()
     {
         Schema::create('products', function (Blueprint $table) {
             $table->id();
-            $table->string('title', 100);
-            $table->text('short_description');
-            $table->text('full_description');
-            $table->decimal('price', 7, 2)->default(0);
-            $table->integer('quantity')->default(20);
-            $table->string('image_path', 100);
-            $table->string('image_name', 100);
-            $table->string('category', 20);
-            $table->string('classification', 20)->default('default')->comment('default,exclusive,featured,upcoming');
-            $table->string('status', 50)->default('active');
+            $table->unsignedBigInteger('country_id')->nullable();
+            $table->string('name');
+            $table->string('category')->nullable();
+            $table->decimal('price', 8, 2);
+            $table->text('description')->nullable();
+            $table->text('cultural_story')->nullable();
+            $table->string('image')->nullable();
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
     public function down()
     {
         Schema::dropIfExists('products');

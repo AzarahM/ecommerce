@@ -1,53 +1,59 @@
 <?php
 
-use App\Http\Controllers\CartController;
-use App\Http\Controllers\CheckoutController;
-use App\Http\Controllers\CheckoutPaymentController;
-use App\Http\Controllers\CheckoutSuccessController;
-use App\Http\Controllers\DetailController;
-use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
-
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider and all of them will
-| be assigned to the "web" middleware group. Make something great!
-|
-*/
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\CountryController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\CartController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\WishlistController;
+use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\CompareController;
 
 Auth::routes();
 
-Route::get('/', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+// Home
+Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/home', [HomeController::class, 'index'])->name('home.index');
 
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home.index');
+// Countries
+Route::get('/countries', [CountryController::class, 'index'])->name('countries.index');
+Route::get('/store/{country}', [CountryController::class, 'show'])->name('store.show');
 
-Route::get('/store', [ProductController::class, 'index'])->name('store.index');
-Route::get('/shop', [ProductController::class, 'index'])->name('shop.index');
+// Products (IMPORTANT for template)
+Route::get('/store', [ProductController::class, 'index'])->name('store.index'); // 🔥 fixes your error
+Route::get('/products', [ProductController::class, 'index'])->name('products.index');
+Route::get('/product/{product}', [ProductController::class, 'show'])->name('products.show');
 
-Route::get('/details/{id}', [DetailController::class, 'index'])->name('store.details');
-Route::get('/details/{id}', [DetailController::class, 'index'])->name('shop.details');
-
+// Authenticated routes
 Route::middleware(['auth'])->group(function () {
+
+    // Dashboard
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+    // Cart
     Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
+    Route::post('/cart/add/{product}', [CartController::class, 'add'])->name('cart.add');
+    Route::post('/cart/remove/{product}', [CartController::class, 'remove'])->name('cart.remove');
+    Route::post('/cart/clear', [CartController::class, 'clear'])->name('cart.clear');
 
-    Route::put('/cart', [CartController::class, 'store'])->name('cart.store');
+    // Wishlist
+    Route::get('/wishlist', [WishlistController::class, 'index'])->name('wishlist.index');
+    Route::post('/wishlist/add/{product}', [WishlistController::class, 'add'])->name('wishlist.add');
+    Route::post('/wishlist/remove/{product}', [WishlistController::class, 'remove'])->name('wishlist.remove');
 
-    Route::get('/cart/add/{id}', [CartController::class, 'addToCartFromStore'])->name('cart.addfromstorepage');
-
-    Route::delete('/cart/{id}', [CartController::class, 'destroy'])->name('cart.destroy');
-
+    //Checkout
     Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
+    Route::post('/checkout/process', [CheckoutController::class, 'process'])->name('checkout.process');
+    Route::get('/checkout/success', [CheckoutController::class, 'success'])->name('checkout.success');
+    Route::get('/stripe/checkout', [CheckoutController::class, 'stripeCheckout'])->name('stripe.checkout');
+    Route::get('/stripe/success', [CheckoutController::class, 'stripeSuccess'])->name('stripe.success');
+    Route::get('/stripe/cancel', [CheckoutController::class, 'stripeCancel'])->name('stripe.cancel');
 
-    Route::post('/checkout/points', [CheckoutController::class, 'points'])->name('checkout.points');
-
-    Route::post('/checkout/payment/{payment}/1', [CheckoutPaymentController::class, 'index'])->name('checkout.stripe');
-
-    Route::get('/checkout/{payment}/testing', [CheckoutPaymentController::class, 'index'])->name('checkout.success.testing');
-
-    Route::get('/checkout/success/{id}', [CheckoutSuccessController::class, 'index'])->name('checkout.success');
+    //Compare
+    Route::get('/compare', [CompareController::class, 'index'])->name('compare.index');
+    Route::post('/compare/add/{product}', [CompareController::class, 'add'])->name('compare.add');
+    Route::post('/compare/remove/{id}', [CompareController::class, 'remove'])->name('compare.remove');
+    Route::post('/compare/clear', [CompareController::class, 'clear'])->name('compare.clear');
 });

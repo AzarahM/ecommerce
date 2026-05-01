@@ -2,44 +2,22 @@
 
 namespace App\Models;
 
-use App\Helpers\ProductCollectionHelper;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Product extends Model
 {
-    use HasFactory;
+    protected $fillable = [
+        'country_id',
+        'name',
+        'category',
+        'price',
+        'description',
+        'cultural_story',
+        'image'
+    ];
 
-
-    /**
-     * Create a new Eloquent Collection instance.
-     *
-     * @param  array<int, \Illuminate\Database\Eloquent\Model>  $models
-     * @return \Illuminate\Database\Eloquent\Collection<int, \Illuminate\Database\Eloquent\Model>
-     */
-    public function newCollection(array $models = []): Collection
+    public function country()
     {
-        return new ProductCollectionHelper($models);
+        return $this->belongsTo(Country::class);
     }
-
-    /**
-     *  =============== RELATIONSHIPS  ===============
-     */
-
-
-    /**
-     *  =============== SCOPES  ===============
-     */
-
-
-    /**
-     *  =============== FUNCTIONS  ===============
-     */
-
-
-
-
-
 }
